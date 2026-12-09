@@ -137,6 +137,18 @@ LLM_PROVIDER=mock
 
 演示模式不会调用真实模型，只用于检查界面和流程。仓库中不包含任何 API Key，`.env` 已被 `.gitignore` 忽略。
 
+如果希望启动时自动加载内置示例资料：
+
+```bash
+# macOS / Linux
+STUDYMATE_AUTOLOAD_SAMPLES=1 LLM_PROVIDER=mock streamlit run app.py
+```
+
+```powershell
+# Windows PowerShell
+$env:STUDYMATE_AUTOLOAD_SAMPLES="1"; $env:LLM_PROVIDER="mock"; streamlit run app.py
+```
+
 ### 5. 启动应用
 
 ```bash

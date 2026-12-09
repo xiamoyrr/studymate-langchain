@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import streamlit as st
 
@@ -82,6 +83,19 @@ def rebuild_index(files: list[tuple[str, bytes]], source_label: str) -> None:
 
 
 init_state()
+
+if (
+    os.getenv("STUDYMATE_AUTOLOAD_SAMPLES", "").lower() in {"1", "true", "yes"}
+    and st.session_state.retriever is None
+):
+    samples = load_sample_documents()
+    if samples:
+        sample_chunks = split_documents(samples)
+        st.session_state.retriever = build_retriever(sample_chunks, k=4)
+        st.session_state.chunks = sample_chunks
+        st.session_state.indexed_files = sorted(
+            {str(doc.metadata.get("source", "示例资料")) for doc in samples}
+        )
 
 # ---------------------------------------------------------------------------
 # Sidebar: model settings and knowledge base
