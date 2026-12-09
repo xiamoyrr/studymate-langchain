@@ -2,6 +2,8 @@
 
 > 课程期末作业：一个可以真正跑起来的 LangChain 智能应用。
 
+[![CI](https://github.com/xiamoyrr/studymate-langchain/actions/workflows/ci.yml/badge.svg)](https://github.com/xiamoyrr/studymate-langchain/actions/workflows/ci.yml)
+
 StudyMate 是一个面向大学生的本地知识库学习助手。它把上传的课程资料切分、建立索引，回答问题并给出引用来源；还可以让模型生成结构化的逐日学习计划。模型层同时支持在线 OpenAI 兼容接口和本地 Ollama，没有网络时可以用演示模式检查界面与流程。
 
 - 开源仓库：<https://github.com/xiamoyrr/studymate-langchain>
