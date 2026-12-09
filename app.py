@@ -153,6 +153,12 @@ with st.sidebar:
         temperature=temperature,
     )
 
+    if provider not in {"mock", "ollama"} and not settings.api_key:
+        st.warning(
+            "未检测到 API Key。请填写 Key，或在 .env 中配置；"
+            "也可以切换到“演示模式”先检查界面。"
+        )
+
     if st.button("测试连接", use_container_width=True):
         with st.spinner("正在连接模型…"):
             try:
